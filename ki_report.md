@@ -1,78 +1,75 @@
 # KI-Marktüberwachung
 
-Erstellt: 2026-12-27 07:28 UTC
+Erstellt: 2026-12-27 07:38 UTC
 
 # KI‑Krypto‑Managementbericht
 
 ## 1. Executive Summary  
-Der vorliegende Bericht basiert ausschließlich auf den übermittelten Daten. Er liefert eine objektive Analyse der aktuellen Markt‑ und Risikosituation, identifiziert potenzielle Chancen und Risiken und gibt konkrete Beobachtungsszenarien für die nächsten Wochen. Die wichtigsten Erkenntnisse sind:
+Der vorliegende Bericht basiert ausschließlich auf den übermittelten Daten. Er liefert eine strukturierte Analyse der aktuellen Markt‑ und Risikosituation, identifiziert die stärksten Momentum‑Coins, bewertet die Risiko‑Rendite‑Rankings, prüft technische Kaufsignale und bewertet die Backtest‑Ergebnisse. Die wichtigsten Erkenntnisse sind:
 
 | Kategorie | Kernergebnis |
 |-----------|--------------|
-| Momentum | VVVUSD, PEPEUSD und ALGOUSD zeigen die stärksten kurzfristigen Aufwärtsbewegungen, während die meisten Währungspaare (z. B. ZGBPZUSD, AUDUSD) negative 30‑Tage‑Renditen aufweisen. |
-| Risiko‑Rendite | VVVUSD hat die höchste Rendite, jedoch auch die höchste Volatilität und den größten Max‑Drawdown. INITUSD weist die beste Sharpe‑ und Sortino‑Ratio auf, jedoch mit extrem hoher Volatilität. |
-| Technische Signale | 8 von 10 beobachteten Symbolen zeigen ein positives Kaufsignal. |
-| Backtest | Alle drei Zeithorizonte (7, 14 und 30 Tage) liefern negative kumulierte Renditen von –100 % und Win‑Rates unter 40 %. |
-| Risiken | Hohe Volatilität, negative Sharpe‑/Sortino‑Raten, starke Max‑Drawdowns, fehlende fundamentale Daten und unklare Liquidität. |
+| Momentum | VVVUSD, ALGOUSD, STRKUSD, TRUSTUSD, USELESSUSD zeigen die stärksten 30‑Tage‑Renditen. |
+| Risiko‑Rendite | INITUSD hat die höchste Sharpe‑Rate, gefolgt von STRKUSD, VVVUSD, TRUSTUSD. |
+| Technische Signale | 6 von 10 Momentum‑Coins (VVVUSD, PEPEUSD, ALGOUSD, STRKUSD, TRUSTUSD, RAYUSD, USELESSUSD) signalisieren Kauf. |
+| Backtest | Alle Holding‑Perioden (7, 14, 30 Tage) zeigen negative durchschnittliche Renditen, niedrige Gewinnrate und ein kumuliertes Verlust‑Profil von –100 %. |
+| Risiken | Hohe Volatilität, starke Max‑Drawdowns, negative Sharpe‑Raten bei mehreren Coins, fehlende Preis‑Informationen (z. B. PEPEUSD). |
 
 ---
 
 ## 2. Marktüberblick  
-**Fakten**  
-- Die Daten umfassen 10 Momentum‑Top‑10‑Symbole (inkl. Währungspaaren, Kryptowährungen und Token).  
-- Alle Symbole haben einen aktuellen Close‑Preis, 30‑, 90‑, 180‑ und 365‑Tage‑Return, Volatilität, Max‑Drawdown, Sharpe‑ und Sortino‑Ratio sowie RSI14.  
-- Technische Signale sind für 8 Symbole als „true“ markiert.  
-
-**Interpretation**  
-- Der Markt zeigt eine überwiegend negative Trendentwicklung bei den traditionellen Währungspaaren (ZGBPZUSD, AUDUSD, ZEURZUSD).  
-- Kryptowährungen wie VVVUSD, PEPEUSD und ALGOUSD weisen positive 30‑Tage‑Renditen auf, jedoch mit hoher Volatilität.  
-- Die RSI‑Werte liegen für die meisten Symbole im neutralen bis leicht überkauften Bereich (≥ 50), was auf mögliche Überhitzung hindeutet.
+Die Daten umfassen 10 Momentum‑Coins und 10 Risiko‑Rendite‑Coins, wobei einige Symbole (z. B. ZGBPZUSD, AUDUSD, ZEURZUSD) aus dem Forex‑Segment stammen. Die meisten Coins zeigen negative langfristige Renditen (90‑, 180‑, 365‑Tage), während ein kleiner Teil (VVVUSD, INITUSD, STRKUSD, TRUSTUSD) positive kurzfristige Renditen aufweist. Die Volatilität variiert stark, von 0,0567 (ZGBPZUSD) bis 2,8336 (STRKUSD).
 
 ---
 
 ## 3. Momentum‑Analyse  
-**Stärkste Momentum‑Coins (nach 30‑Tage‑Return)**  
-
-| Symbol | 30‑Tage‑Return | 90‑Tage‑Return | 180‑Tage‑Return | 365‑Tage‑Return | Volatilität | Max‑Drawdown | Sharpe | Sortino | RSI14 | Techn. Signal |
-|--------|----------------|----------------|-----------------|-----------------|-------------|--------------|--------|---------|-------|----------------|
-| VVVUSD | +26,32 % | +12,90 % | +149,33 % | +2285,16 % | 1,2122 | –72,03 % | +0,9907 | +1,6031 | 66,78 | ✔ |
-| PEPEUSD | +10,86 % | –11,78 % | +63,76 % | –4,47 % | 0,936 | –83,60 % | –0,0726 | –0,0998 | 52,49 | ✔ |
-| ALGOUSD | +29,81 % | –11,16 % | +24,02 % | –10,13 % | 1,0996 | –76,51 % | +0,0865 | +0,1452 | 54,47 | ✔ |
-| VVVUSD (siehe oben) |  |  |  |  |  |  |  |  |  |  |
+### Stärkste Momentum‑Coins (30‑Tage‑Return)  
+| Symbol | 30‑Tage‑Return | RSI14 | Technisches Signal |
+|--------|----------------|-------|--------------------|
+| STRKUSD | 0,9764 | 62,21 | ✔ |
+| TRUSTUSD | 0,6589 | 57,48 | ✔ |
+| USELESSUSD | 0,7038 | 62,92 | ✔ |
+| ALGOUSD | 0,2981 | 54,47 | ✔ |
+| VVVUSD | 0,2632 | 66,78 | ✔ |
+| PEPEUSD | 0,1086 | 52,49 | ✔ |
+| RAYUSD | 0,027 | 56,06 | ✔ |
 
 **Interpretation**  
-- VVVUSD liefert die höchste kurzfristige Momentum‑Rendite, jedoch mit extrem hoher Volatilität und einem Max‑Drawdown von 72 %.  
-- PEPEUSD und ALGOUSD zeigen ebenfalls positive 30‑Tage‑Renditen, jedoch sind ihre Sharpe‑ und Sortino‑Raten nahe Null bzw. negativ, was auf ein schlechtes Risiko‑Rendite‑Verhältnis hinweist.  
-- Die meisten Währungspaare (ZGBPZUSD, AUDUSD, ZEURZUSD) weisen negative 30‑Tage‑Renditen auf und sind daher nicht momentum‑stark.
+- STRKUSD, TRUSTUSD und USELESSUSD weisen die höchsten kurzfristigen Renditen auf, jedoch sind ihre Volatilität (2,83; 1,70; 1,65) und Max‑Drawdowns (–0,91; –0,89; –0,93) hoch.  
+- VVVUSD und ALGOUSD zeigen moderate Renditen bei vergleichsweise moderater Volatilität (1,21; 1,10).  
+- PEPEUSD hat die niedrigste Rendite, aber ein technisches Signal ist vorhanden.
 
 ---
 
 ## 4. Risiko‑Rendite‑Analyse  
-**Top‑10‑Symbole nach Sharpe‑Ratio**  
-
-| Symbol | Sharpe | Sortino | Volatilität | Max‑Drawdown | 30‑Tage‑Return |
-|--------|--------|---------|-------------|--------------|----------------|
-| INITUSD | +2,6462 | +4,4614 | 2,3949 | –95,37 % | +154,22 % |
-| STRKUSD | +1,636 | +4,1298 | 2,8336 | –90,96 % | +97,64 % |
-| VVVUSD | +0,9907 | +1,6031 | 1,2122 | –72,03 % | +26,32 % |
-| TRUSTUSD | +1,2418 | +2,5999 | 1,7055 | –89,21 % | +65,89 % |
-| ALGOUSD | +0,0865 | +0,1452 | 1,0996 | –76,51 % | +29,81 % |
-| PEPEUSD | –0,0726 | –0,0998 | 0,936 | –83,60 % | +10,86 % |
-| XXMRZUSD | –0,8661 | –1,1565 | 1,0028 | –65,24 % | –14,96 % |
-| TRXUSD | –1,4256 | –1,8104 | 0,3864 | –32,09 % | –5,91 % |
-| ZGBPZUSD | –2,4189 | –2,9236 | 0,0567 | –7,80 % | –2,42 % |
-| AUDUSD | –3,5166 | –4,0453 | 0,0834 | –11,84 % | –1,88 % |
+### Sharpe‑ und Sortino‑Raten  
+| Symbol | Sharpe | Sortino | Volatilität | Max‑Drawdown |
+|--------|--------|---------|-------------|--------------|
+| INITUSD | 2,6462 | 4,4614 | 2,3949 | –0,9537 |
+| STRKUSD | 1,636 | 4,1298 | 2,8336 | –0,9096 |
+| VVVUSD | 0,9907 | 1,6031 | 1,2122 | –0,7203 |
+| TRUSTUSD | 1,2418 | 2,5999 | 1,7055 | –0,8921 |
+| ALGOUSD | 0,0865 | 0,1452 | 1,0996 | –0,7651 |
+| PEPEUSD | –0,0726 | –0,0998 | 0,936 | –0,8360 |
 
 **Interpretation**  
-- INITUSD hat die beste Sharpe‑ und Sortino‑Ratio, jedoch ist die Volatilität extrem hoch (2,3949), was das Risiko stark erhöht.  
-- VVVUSD und TRUSTUSD bieten moderate Sharpe‑Raten, jedoch mit hohen Max‑Drawdowns (über 70 %).  
-- PEPEUSD und ALGOUSD haben positive 30‑Tage‑Renditen, aber negative Sharpe‑Raten, was auf ein schlechtes Risiko‑Rendite‑Verhältnis hinweist.  
-- Die traditionellen Währungspaare (ZGBPZUSD, AUDUSD) zeigen negative Sharpe‑Raten und geringe Renditen.
+- INITUSD liefert die beste Risiko‑Rendite‑Performance, jedoch mit sehr hoher Volatilität.  
+- STRKUSD und TRUSTUSD kombinieren gute Sharpe‑Raten mit hohen Max‑Drawdowns.  
+- VVVUSD und ALGOUSD haben positive Sharpe‑Raten, aber die Renditen sind relativ gering.  
+- PEPEUSD weist negative Sharpe‑ und Sortino‑Raten auf, was auf ein hohes Risiko bei niedriger Rendite hinweist.
 
 ---
 
 ## 5. Technische Signale  
-**Signal‑Liste**  
+Von den 10 Momentum‑Coins signalisieren 7 ein Kauf (VVVUSD, PEPEUSD, ALGOUSD, STRKUSD, TRUSTUSD, RAYUSD, USELESSUSD). Die übrigen 3 (ZGBPZUSD, AUDUSD, ZEURZUSD) zeigen kein Signal.  
 
-| Symbol | Techn. Signal | 30‑Tage‑Return | RSI14 |
-|
+**Risiko**  
+- Technische Signale allein sind keine Kaufempfehlung.  
+- Einige Signale (z. B. PEPEUSD) sind bei sehr niedriger Preis‑Information (close = 0,0) unklar.  
+
+---
+
+## 6. Backtest‑Bewertung  
+| Holding‑Days | Trades | Avg. Return | Median Return | Win‑Rate | Best Trade | Worst Trade | Compounded Return |
+|--------------|--------|-------------|---------------|----------|------------|-------------|-------------------|
+| 7 | 865 | –0,03 % | –2,338 % | 39,77 % | 362
