@@ -50,34 +50,74 @@ def prepare_data():
         "backtest_gesamtergebnis.csv"
     )
 
-    signals = None
-
-    if risk is not None and "technical_signal" in risk.columns:
-
-        signals = risk[
-            risk["technical_signal"].astype(str).str.lower() == "true"
-        ]
-
     data = {}
 
+    # Nur relevante Kennzahlen übertragen
+    columns = [
+        "symbol",
+        "close",
+        "return_30d",
+        "return_90d",
+        "return_180d",
+        "return_365d",
+        "volatility",
+        "max_drawdown",
+        "sharpe",
+        "sortino",
+        "rsi14",
+        "technical_signal"
+    ]
+
     if momentum is not None:
-        data["momentum_top20"] = (
-            momentum.head(20).to_dict(orient="records")
+
+        available = [
+            c for c in columns
+            if c in momentum.columns
+        ]
+
+        data["momentum_top10"] = (
+            momentum[available]
+            .head(10)
+            .round(4)
+            .to_dict(orient="records")
         )
 
     if risk is not None:
-        data["risiko_rendite_top20"] = (
-            risk.head(20).to_dict(orient="records")
+
+        available = [
+            c for c in columns
+            if c in risk.columns
+        ]
+
+        data["risiko_rendite_top10"] = (
+            risk[available]
+            .head(10)
+            .round(4)
+            .to_dict(orient="records")
         )
 
-    if signals is not None:
-        data["technische_signale"] = (
-            signals.head(30).to_dict(orient="records")
-        )
+        if "technical_signal" in risk.columns:
+
+            signals = risk[
+                risk["technical_signal"]
+                .astype(str)
+                .str.lower()
+                == "true"
+            ]
+
+            data["technische_signale"] = (
+                signals[available]
+                .head(15)
+                .round(4)
+                .to_dict(orient="records")
+            )
 
     if backtest is not None:
+
         data["backtest"] = (
-            backtest.to_dict(orient="records")
+            backtest
+            .round(3)
+            .to_dict(orient="records")
         )
 
     return data
