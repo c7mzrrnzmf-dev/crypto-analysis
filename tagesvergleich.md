@@ -2,8 +2,28 @@
 
 **Aktueller Stand:** 2026-12-27
 
-Noch kein vorheriger Datenstand vorhanden.
-Dieser Lauf dient als Ausgangsbasis für den nächsten Vergleich.
+**Vergleichsstand:** 2026-12-27
+
+## Momentum Top 10
+### Neu
+- Keine Veränderungen
+
+### Nicht mehr vertreten
+- Keine Veränderungen
+
+## Risiko-Rendite Top 10
+### Neu
+- Keine Veränderungen
+
+### Nicht mehr vertreten
+- Keine Veränderungen
+
+## Technische Signale
+### Neue Signale
+- Keine Veränderungen
+
+### Verschwundene Signale
+- Keine Veränderungen
 
 ## Aktuelle Top-10-Rankings
 
