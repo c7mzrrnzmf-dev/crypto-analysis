@@ -1,7 +1,9 @@
 import json
 import os
+import re
 import requests
 import pandas as pd
+
 from datetime import datetime, timezone
 
 # ==========================================
@@ -14,6 +16,11 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 MODEL = "openai/gpt-oss-20b"
 
+HISTORY_FILE = "ki_warnungsverlauf.json"
+
+COMPARISON_FILE = "tagesvergleich.md"
+
+REPORT_FILE = "ki_report.md"
 
 # ==========================================
 # CSV-DATEIEN EINLESEN
@@ -30,6 +37,31 @@ def load_csv(filename):
     except Exception as e:
         print(f"Fehler beim Lesen von {filename}: {e}")
         return None
+
+
+# ==========================================
+# TAGESVERGLEICH EINLESEN
+# ==========================================
+
+def load_comparison():
+
+    if not os.path.exists(COMPARISON_FILE):
+        return "Kein Tagesvergleich vorhanden."
+
+    try:
+        with open(
+            COMPARISON_FILE,
+            "r",
+            encoding="utf-8"
+        ) as f:
+
+            return f.read()[:5000]
+
+    except Exception as e:
+
+        print(f"Fehler beim Tagesvergleich: {e}")
+
+        return "Tagesvergleich konnte nicht gelesen werden."
 
 
 # ==========================================
@@ -52,7 +84,6 @@ def prepare_data():
 
     data = {}
 
-    # Nur relevante Kennzahlen übertragen
     columns = [
         "symbol",
         "close",
@@ -120,73 +151,212 @@ def prepare_data():
             .to_dict(orient="records")
         )
 
+    data["tagesvergleich"] = load_comparison()
+
     return data
+
+
+# ==========================================
+# HISTORISCHE WARNUNGEN LADEN
+# ==========================================
+
+def load_history():
+
+    if not os.path.exists(HISTORY_FILE):
+        return []
+
+    try:
+
+        with open(
+            HISTORY_FILE,
+            "r",
+            encoding="utf-8"
+        ) as f:
+
+            return json.load(f)
+
+    except Exception as e:
+
+        print(f"Fehler beim Laden der Historie: {e}")
+
+        return []
+
+
+# ==========================================
+# FRÜHERE WARNUNGEN ÜBERPRÜFEN
+# ==========================================
+
+def evaluate_previous_warnings(history, current_data):
+
+    momentum = load_csv(
+        "crypto_momentum_ranking.csv"
+    )
+
+    if momentum is None or "symbol" not in momentum.columns:
+        return []
+
+    if "close" not in momentum.columns:
+        return []
+
+    prices = {}
+
+    for _, row in momentum.iterrows():
+
+        try:
+
+            prices[str(row["symbol"])] = float(row["close"])
+
+        except (ValueError, TypeError):
+            continue
+
+    evaluations = []
+
+    for warning in history:
+
+        if warning.get("evaluated"):
+            continue
+
+        symbol = warning.get("symbol")
+
+        old_price = warning.get("close")
+
+        if symbol not in prices or old_price is None:
+            continue
+
+        try:
+
+            old_price = float(old_price)
+            new_price = prices[symbol]
+
+            if old_price <= 0:
+                continue
+
+            change = (
+                (new_price / old_price) - 1
+            ) * 100
+
+            if change <= -2:
+
+                result = "Warnung bestätigt"
+
+            elif change >= 2:
+
+                result = "Warnung nicht bestätigt"
+
+            else:
+
+                result = "Keine eindeutige Entwicklung"
+
+            warning["evaluated"] = True
+
+            warning["evaluation_date"] = (
+                datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            )
+
+            warning["price_change_pct"] = round(change, 2)
+
+            warning["evaluation"] = result
+
+            evaluations.append({
+                "symbol": symbol,
+                "warning_level": warning.get("level"),
+                "price_change_pct": round(change, 2),
+                "evaluation": result
+            })
+
+        except (ValueError, TypeError):
+            continue
+
+    return evaluations
 
 
 # ==========================================
 # KI-ANALYSE
 # ==========================================
 
-def analyze_with_ai(data):
+def analyze_with_ai(data, evaluations):
 
     if not API_KEY:
+
         raise RuntimeError(
             "GROQ_API_KEY fehlt. GitHub Secret prüfen."
         )
 
     system_prompt = """
-Du bist ein sachlicher und unabhängiger
-Krypto-Marktanalyst und Risikokontrolleur.
+Du bist ein unabhängiger Krypto-Marktanalyst
+und Risikokontrolleur.
 
 Du analysierst ausschließlich die übergebenen Daten.
 
-Aufgaben:
+AUFGABEN:
 
 1. Erstelle eine Management Summary.
 2. Bewerte die aktuelle Marktsituation.
 3. Analysiere die stärksten Momentum-Coins.
 4. Bewerte die Risiko-Rendite-Rankings.
-5. Prüfe die vorhandenen technischen Kaufsignale.
-6. Bewerte die Backtest-Ergebnisse für 7, 14 und 30 Tage.
-7. Erkenne auffällige Risiken.
-8. Benenne Datenlücken und Unsicherheiten.
-9. Formuliere konkrete Beobachtungsszenarien.
+5. Prüfe technische Signale.
+6. Analysiere Veränderungen gegenüber dem Vortag.
+7. Erkenne kritische Risiken.
+8. Bewerte die Backtest-Ergebnisse.
+9. Berücksichtige die Überprüfung früherer Warnungen.
+10. Erstelle konkrete Beobachtungsszenarien.
 
-Wichtige Regeln:
+RISIKO-AMPELSYSTEM:
+
+ROT:
+Deutliche Risikoveränderungen oder mehrere
+zusammentreffende negative Indikatoren.
+
+GELB:
+Erhöhte Risiken, nachlassendes Momentum
+oder auffällige Veränderungen.
+
+GRÜN:
+Keine auffälligen Risiken in den vorliegenden Daten.
+
+WICHTIGE REGELN:
 
 - Erfinde keine Kursdaten.
 - Erfinde keine Kennzahlen.
 - Unterscheide Fakten von Interpretationen.
 - Historische Renditen sind keine Prognosen.
 - Ein technisches Signal ist keine Kaufempfehlung.
-- Bei fehlenden Daten ausdrücklich darauf hinweisen.
-- Keine automatischen Handelsentscheidungen treffen.
+- Fehlende Daten ausdrücklich benennen.
+- Keine automatischen Handelsentscheidungen.
 - Keine garantierten Renditen behaupten.
+- Warnungen nur aus vorhandenen Daten ableiten.
+- Bei unzureichender Datenlage GELB verwenden.
 
-Bericht auf Deutsch verfassen.
+AUSGABE:
 
-Struktur:
+Antworte ausschließlich mit gültigem JSON.
 
-# KI-Krypto-Managementbericht
+Verwende genau diese Struktur:
 
-## 1. Executive Summary
+{
+  "risk_level": "GRUEN",
+  "risk_summary": "Kurze Begründung",
+  "report": "Vollständiger deutscher Marktbericht in Markdown",
+  "warnings": [
+    {
+      "symbol": "BTC",
+      "level": "GELB",
+      "reason": "Begründung anhand der Daten"
+    }
+  ]
+}
 
-## 2. Marktüberblick
+Für risk_level und level sind ausschließlich
+GRUEN, GELB und ROT erlaubt.
 
-## 3. Momentum-Analyse
-
-## 4. Risiko-Rendite-Analyse
-
-## 5. Technische Signale
-
-## 6. Backtest-Bewertung
-
-## 7. Risikowarnungen
-
-## 8. Beobachtungsszenarien
-
-## 9. Gesamtbewertung
+Wenn keine Warnungen vorliegen,
+verwende eine leere warnings-Liste.
 """
+
+    user_data = {
+        "marktdaten": data,
+        "ueberpruefung_frueherer_warnungen": evaluations
+    }
 
     response = requests.post(
 
@@ -209,15 +379,15 @@ Struktur:
                 {
                     "role": "user",
                     "content": json.dumps(
-    data,
-    ensure_ascii=False
-)
+                        user_data,
+                        ensure_ascii=False
+                    )
                 }
             ],
 
             "temperature": 0.2,
 
-            "max_completion_tokens": 2000
+            "max_completion_tokens": 2500
 
         },
 
@@ -234,31 +404,175 @@ Struktur:
 
     result = response.json()
 
-    return result["choices"][0]["message"]["content"]
+    content = result["choices"][0]["message"]["content"]
+
+    # JSON aus der KI-Antwort extrahieren
+
+    content = content.strip()
+
+    content = re.sub(
+        r"^```(?:json)?\s*",
+        "",
+        content
+    )
+
+    content = re.sub(
+        r"\s*```$",
+        "",
+        content
+    )
+
+    try:
+
+        return json.loads(content)
+
+    except json.JSONDecodeError as e:
+
+        raise RuntimeError(
+            f"KI-Antwort enthält kein gültiges JSON: {e}"
+        )
+
+
+# ==========================================
+# NEUE WARNUNGEN SPEICHERN
+# ==========================================
+
+def update_history(history, warnings):
+
+    momentum = load_csv(
+        "crypto_momentum_ranking.csv"
+    )
+
+    prices = {}
+
+    if momentum is not None:
+
+        if "symbol" in momentum.columns and "close" in momentum.columns:
+
+            for _, row in momentum.iterrows():
+
+                try:
+
+                    prices[str(row["symbol"])] = float(row["close"])
+
+                except (ValueError, TypeError):
+                    continue
+
+    today = datetime.now(
+        timezone.utc
+    ).strftime("%Y-%m-%d")
+
+    for warning in warnings:
+
+        symbol = str(
+            warning.get("symbol", "")
+        ).strip()
+
+        level = str(
+            warning.get("level", "GELB")
+        ).upper()
+
+        if not symbol:
+            continue
+
+        if level not in ["GRUEN", "GELB", "ROT"]:
+            level = "GELB"
+
+        entry = {
+            "date": today,
+            "symbol": symbol,
+            "level": level,
+            "reason": warning.get("reason", ""),
+            "close": prices.get(symbol),
+            "evaluated": False
+        }
+
+        history.append(entry)
+
+    # Historie auf maximal 500 Einträge begrenzen
+
+    history = history[-500:]
+
+    with open(
+        HISTORY_FILE,
+        "w",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            history,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
+
+    return history
 
 
 # ==========================================
 # BERICHT SPEICHERN
 # ==========================================
 
-def save_report(report):
+def save_report(result, evaluations):
 
     date = datetime.now(
         timezone.utc
     ).strftime("%Y-%m-%d %H:%M UTC")
 
+    level = result.get(
+        "risk_level",
+        "GELB"
+    )
+
+    report = result.get(
+        "report",
+        "Kein Bericht vorhanden."
+    )
+
     with open(
-        "ki_report.md",
+        REPORT_FILE,
         "w",
         encoding="utf-8"
     ) as f:
 
         f.write(
-            f"# KI-Marktüberwachung\n\n"
+            "# KI-Marktüberwachung\n\n"
+        )
+
+        f.write(
             f"Erstellt: {date}\n\n"
         )
 
+        f.write(
+            f"## Gesamtrisiko: {level}\n\n"
+        )
+
+        f.write(
+            result.get("risk_summary", "")
+            + "\n\n"
+        )
+
         f.write(report)
+
+        f.write(
+            "\n\n# Historische Warnungsbewertung\n\n"
+        )
+
+        if evaluations:
+
+            for item in evaluations:
+
+                f.write(
+                    f"- **{item['symbol']}**: "
+                    f"{item['evaluation']} "
+                    f"({item['price_change_pct']} %)\n"
+                )
+
+        else:
+
+            f.write(
+                "Noch keine früheren Warnungen auswertbar.\n"
+            )
 
     print("KI-Bericht erfolgreich gespeichert.")
 
@@ -274,17 +588,46 @@ def main():
     data = prepare_data()
 
     if not data:
+
         raise RuntimeError(
-            "Keine Analysedateien gefunden."
+            "Keine Analysedaten gefunden."
         )
 
     print("Analysedaten geladen.")
 
-    report = analyze_with_ai(data)
+    history = load_history()
 
-    save_report(report)
+    evaluations = evaluate_previous_warnings(
+        history,
+        data
+    )
 
-    print("KI-Analyse abgeschlossen.")
+    print("Frühere Warnungen überprüft.")
+
+    result = analyze_with_ai(
+        data,
+        evaluations
+    )
+
+    warnings = result.get(
+        "warnings",
+        []
+    )
+
+    if not isinstance(warnings, list):
+        warnings = []
+
+    history = update_history(
+        history,
+        warnings
+    )
+
+    save_report(
+        result,
+        evaluations
+    )
+
+    print("KI-Frühwarnsystem abgeschlossen.")
 
 
 if __name__ == "__main__":
