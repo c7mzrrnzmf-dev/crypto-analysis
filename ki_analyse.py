@@ -277,7 +277,6 @@ def evaluate_previous_warnings(history, current_data):
 def analyze_with_ai(data, evaluations):
 
     if not API_KEY:
-
         raise RuntimeError(
             "GROQ_API_KEY fehlt. GitHub Secret prüfen."
         )
@@ -286,71 +285,65 @@ def analyze_with_ai(data, evaluations):
 Du bist ein unabhängiger Krypto-Marktanalyst
 und Risikokontrolleur.
 
-Du analysierst ausschließlich die übergebenen Daten.
+Analysiere ausschließlich die übergebenen Daten.
 
 AUFGABEN:
 
-1. Erstelle eine Management Summary.
-2. Bewerte die aktuelle Marktsituation.
-3. Analysiere die stärksten Momentum-Coins.
-4. Bewerte die Risiko-Rendite-Rankings.
-5. Prüfe technische Signale.
-6. Analysiere Veränderungen gegenüber dem Vortag.
-7. Erkenne kritische Risiken.
-8. Bewerte die Backtest-Ergebnisse.
-9. Berücksichtige die Überprüfung früherer Warnungen.
-10. Erstelle konkrete Beobachtungsszenarien.
+1. Management Summary erstellen.
+2. Marktsituation bewerten.
+3. Momentum-Coins analysieren.
+4. Risiko-Rendite bewerten.
+5. Technische Signale prüfen.
+6. Veränderungen gegenüber dem Vortag analysieren.
+7. Risiken erkennen.
+8. Backtests bewerten.
+9. Frühere Warnungen berücksichtigen.
+10. Beobachtungsszenarien formulieren.
 
 RISIKO-AMPELSYSTEM:
 
 ROT:
-Deutliche Risikoveränderungen oder mehrere
-zusammentreffende negative Indikatoren.
+Deutliche Risikoveränderungen.
 
 GELB:
-Erhöhte Risiken, nachlassendes Momentum
-oder auffällige Veränderungen.
+Erhöhte Risiken oder nachlassendes Momentum.
 
-GRÜN:
-Keine auffälligen Risiken in den vorliegenden Daten.
+GRUEN:
+Keine auffälligen Risiken erkennbar.
 
-WICHTIGE REGELN:
+REGELN:
 
-- Erfinde keine Kursdaten.
-- Erfinde keine Kennzahlen.
-- Unterscheide Fakten von Interpretationen.
-- Historische Renditen sind keine Prognosen.
-- Ein technisches Signal ist keine Kaufempfehlung.
-- Fehlende Daten ausdrücklich benennen.
-- Keine automatischen Handelsentscheidungen.
-- Keine garantierten Renditen behaupten.
-- Warnungen nur aus vorhandenen Daten ableiten.
-- Bei unzureichender Datenlage GELB verwenden.
+- Keine Daten erfinden.
+- Fakten und Interpretationen trennen.
+- Fehlende Daten benennen.
+- Keine Kauf- oder Verkaufsempfehlungen.
+- Keine garantierten Renditen.
+- Bei unzureichenden Daten GELB verwenden.
 
 AUSGABE:
 
-Antworte ausschließlich mit gültigem JSON.
+Antworte ausschließlich als gültiges JSON.
 
-Verwende genau diese Struktur:
+Verwende exakt diese Struktur:
 
 {
   "risk_level": "GRUEN",
-  "risk_summary": "Kurze Begründung",
-  "report": "Vollständiger deutscher Marktbericht in Markdown",
+  "risk_summary": "Kurze Zusammenfassung",
+  "report": "Kurzer deutscher Marktbericht",
   "warnings": [
     {
       "symbol": "BTC",
       "level": "GELB",
-      "reason": "Begründung anhand der Daten"
+      "reason": "Begründung"
     }
   ]
 }
 
-Für risk_level und level sind ausschließlich
-GRUEN, GELB und ROT erlaubt.
+Erlaubte Risikostufen:
+GRUEN, GELB, ROT.
 
-Wenn keine Warnungen vorliegen,
-verwende eine leere warnings-Liste.
+Wenn keine Warnungen vorliegen:
+"warnings": []
 """
 
     user_data = {
@@ -385,6 +378,10 @@ verwende eine leere warnings-Liste.
                 }
             ],
 
+            "response_format": {
+                "type": "json_object"
+            },
+
             "temperature": 0.2,
 
             "max_completion_tokens": 2500
@@ -404,33 +401,53 @@ verwende eine leere warnings-Liste.
 
     result = response.json()
 
-    content = result["choices"][0]["message"]["content"]
+    choice = result["choices"][0]
 
-    # JSON aus der KI-Antwort extrahieren
+    content = choice["message"]["content"]
 
-    content = content.strip()
-
-    content = re.sub(
-        r"^```(?:json)?\s*",
-        "",
-        content
-    )
-
-    content = re.sub(
-        r"\s*```$",
-        "",
-        content
-    )
+    if not content:
+        raise RuntimeError("Groq hat eine leere Antwort geliefert.")
 
     try:
 
-        return json.loads(content)
+        parsed = json.loads(content)
 
-    except json.JSONDecodeError as e:
+        if not isinstance(parsed, dict):
+            raise ValueError("KI-Antwort ist kein JSON-Objekt.")
 
-        raise RuntimeError(
-            f"KI-Antwort enthält kein gültiges JSON: {e}"
+        if "report" not in parsed:
+            parsed["report"] = content
+
+        if "warnings" not in parsed:
+            parsed["warnings"] = []
+
+        if "risk_level" not in parsed:
+            parsed["risk_level"] = "GELB"
+
+        return parsed
+
+    except (json.JSONDecodeError, ValueError) as e:
+
+        print(
+            f"Warnung: KI-Antwort ist kein gültiges JSON: {e}"
         )
+
+        print(
+            "KI-Bericht wird im Notfallmodus gespeichert."
+        )
+
+        return {
+            "risk_level": "GELB",
+            "risk_summary": (
+                "Automatische JSON-Auswertung fehlgeschlagen. "
+                "Manuelle Prüfung erforderlich."
+            ),
+            "report": (
+                "## KI-Rohantwort\n\n"
+                + content
+            ),
+            "warnings": []
+        }
 
 
 # ==========================================
