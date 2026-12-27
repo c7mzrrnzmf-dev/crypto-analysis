@@ -2,15 +2,33 @@ import requests
 import pandas as pd
 import numpy as np
 import time
+
 from datetime import datetime, timezone
 
 BASE = "https://api.kraken.com/0"
+
 LIMIT = 120
 
+BUY_COST = 0.002
+SELL_COST = 0.002
+
+HOLDING_PERIODS = [7, 14, 30]
+
+
+# ==========================================
+# 1. KRAKEN API
+# ==========================================
 
 def api(path, params=None):
-    r = requests.get(BASE + path, params=params, timeout=30)
+
+    r = requests.get(
+        BASE + path,
+        params=params,
+        timeout=30
+    )
+
     r.raise_for_status()
+
     data = r.json()
 
     if data.get("error"):
@@ -19,7 +37,12 @@ def api(path, params=None):
     return data["result"]
 
 
+# ==========================================
+# 2. MARKTAUSWAHL
+# ==========================================
+
 def universe():
+
     pairs = api("/public/AssetPairs")
     tickers = api("/public/Ticker")
 
@@ -64,14 +87,23 @@ def universe():
     return assets[:LIMIT]
 
 
+# ==========================================
+# 3. HISTORISCHE DATEN
+# ==========================================
+
 def history(symbol):
 
-    result = api("/public/OHLC", {
-        "pair": symbol,
-        "interval": 1440
-    })
+    result = api(
+        "/public/OHLC",
+        {
+            "pair": symbol,
+            "interval": 1440
+        }
+    )
 
-    key = next(k for k in result if k != "last")
+    key = next(
+        k for k in result if k != "last"
+    )
 
     d = pd.DataFrame(
         result[key],
@@ -82,27 +114,53 @@ def history(symbol):
     )
 
     d["date"] = pd.to_datetime(
-        d["time"], unit="s", utc=True
+        d["time"],
+        unit="s",
+        utc=True
     )
 
-    for col in ["open", "high", "low", "close", "volume"]:
-        d[col] = pd.to_numeric(d[col], errors="coerce")
+    for col in [
+        "open", "high", "low",
+        "close", "volume"
+    ]:
+
+        d[col] = pd.to_numeric(
+            d[col],
+            errors="coerce"
+        )
 
     d = d[
-        ["date", "open", "high", "low", "close", "volume"]
+        [
+            "date", "open", "high",
+            "low", "close", "volume"
+        ]
     ]
 
-    # Nur vollständig abgeschlossene Tageskerzen verwenden.
-    today = pd.Timestamp.now(tz="UTC").normalize()
+    # Nur vollständig abgeschlossene Tageskerzen
+    today = pd.Timestamp.now(
+        tz="UTC"
+    ).normalize()
+
     d = d[d["date"] < today]
 
     return d.reset_index(drop=True)
 
 
+# ==========================================
+# 4. TECHNISCHE INDIKATOREN
+# ==========================================
+
 def calculate(d):
 
-    d["sma50"] = d["close"].rolling(50).mean()
-    d["sma200"] = d["close"].rolling(200).mean()
+    d = d.copy()
+
+    d["sma50"] = (
+        d["close"].rolling(50).mean()
+    )
+
+    d["sma200"] = (
+        d["close"].rolling(200).mean()
+    )
 
     delta = d["close"].diff()
 
@@ -110,56 +168,67 @@ def calculate(d):
     loss = -delta.clip(upper=0)
 
     avg_gain = gain.ewm(
-        alpha=1/14,
+        alpha=1 / 14,
         adjust=False,
         min_periods=14
     ).mean()
 
     avg_loss = loss.ewm(
-        alpha=1/14,
+        alpha=1 / 14,
         adjust=False,
         min_periods=14
     ).mean()
 
-    rs = avg_gain / avg_loss.replace(0, np.nan)
+    rs = (
+        avg_gain /
+        avg_loss.replace(0, np.nan)
+    )
 
-    d["rsi14"] = 100 - 100 / (1 + rs)
+    d["rsi14"] = (
+        100 - 100 / (1 + rs)
+    )
 
     ema12 = d["close"].ewm(
-        span=12, adjust=False
+        span=12,
+        adjust=False
     ).mean()
 
     ema26 = d["close"].ewm(
-        span=26, adjust=False
+        span=26,
+        adjust=False
     ).mean()
 
     d["macd"] = ema12 - ema26
 
-    d["macd_signal"] = d["macd"].ewm(
-        span=9, adjust=False
-    ).mean()
+    d["macd_signal"] = (
+        d["macd"].ewm(
+            span=9,
+            adjust=False
+        ).mean()
+    )
 
     returns = d["close"].pct_change()
 
-    d["daily_return"] = returns
-
     for n in [30, 90, 180, 365]:
-        d[f"return_{n}d"] = d["close"].pct_change(n)
 
-    # Annualisierte Volatilität über 90 Tage
+        d[f"return_{n}d"] = (
+            d["close"].pct_change(n)
+        )
+
     d["volatility"] = (
-        returns.rolling(90).std() * np.sqrt(365)
+        returns.rolling(90).std()
+        * np.sqrt(365)
     )
 
-    # Sharpe Ratio, risikofreier Zins = 0
     rolling_mean = returns.rolling(90).mean()
+
     rolling_std = returns.rolling(90).std()
 
     d["sharpe"] = (
-        rolling_mean / rolling_std.replace(0, np.nan)
+        rolling_mean /
+        rolling_std.replace(0, np.nan)
     ) * np.sqrt(365)
 
-    # Sortino Ratio
     downside = returns.clip(upper=0)
 
     downside_deviation = np.sqrt(
@@ -167,22 +236,45 @@ def calculate(d):
     )
 
     d["sortino"] = (
-        rolling_mean / downside_deviation.replace(0, np.nan)
+        rolling_mean /
+        downside_deviation.replace(0, np.nan)
     ) * np.sqrt(365)
 
-    # Maximaler Drawdown über die letzten 365 Tage
     rolling_peak = d["close"].rolling(
-        365, min_periods=30
+        365,
+        min_periods=30
     ).max()
 
-    d["drawdown"] = d["close"] / rolling_peak - 1
+    d["drawdown"] = (
+        d["close"] / rolling_peak - 1
+    )
 
-    d["max_drawdown"] = d["drawdown"].rolling(
-        365, min_periods=30
-    ).min()
+    d["max_drawdown"] = (
+        d["drawdown"].rolling(
+            365,
+            min_periods=30
+        ).min()
+    )
+
+    # Einheitliche technische Signalregel
+    d["technical_signal"] = (
+
+        (d["close"] > d["sma50"])
+
+        & (d["close"] > d["sma200"])
+
+        & (d["macd"] > d["macd_signal"])
+
+        & (d["rsi14"].between(40, 70))
+
+    )
 
     return d
 
+
+# ==========================================
+# 5. RANKINGS
+# ==========================================
 
 def percentile(series, higher=True):
 
@@ -192,12 +284,227 @@ def percentile(series, higher=True):
     ) * 100
 
 
+def create_rankings(df):
+
+    df = df.copy()
+
+    # Momentum-Ranking
+
+    df["momentum_score"] = (
+
+        0.30 * percentile(df["return_90d"])
+
+        + 0.30 * percentile(df["return_180d"])
+
+        + 0.15 * percentile(
+            df["volatility"], False
+        )
+
+        + 0.15 * percentile(
+            df["max_drawdown"]
+        )
+
+        + 0.10 * percentile(
+            df["return_365d"]
+        )
+
+    )
+
+    # Risiko-Rendite-Ranking
+
+    df["risk_return_score"] = (
+
+        0.20 * percentile(df["return_90d"])
+
+        + 0.30 * percentile(df["return_180d"])
+
+        + 0.15 * percentile(df["sharpe"])
+
+        + 0.15 * percentile(df["sortino"])
+
+        + 0.10 * percentile(
+            df["max_drawdown"]
+        )
+
+        + 0.10 * percentile(
+            df["volatility"], False
+        )
+
+    )
+
+    df["momentum_rank"] = (
+        df["momentum_score"]
+        .rank(ascending=False, method="min")
+    )
+
+    df["risk_return_rank"] = (
+        df["risk_return_score"]
+        .rank(ascending=False, method="min")
+    )
+
+    return df
+
+
+# ==========================================
+# 6. BACKTEST
+# ==========================================
+
+def run_backtest(d, symbol, holding_days):
+
+    trades = []
+
+    last_entry = -1
+
+    for i in range(len(d)):
+
+        # Nur abgeschlossene Signale verwenden
+        if not bool(d.iloc[i]["technical_signal"]):
+            continue
+
+        entry_index = i + 1
+
+        # Einstieg am nächsten Tages-Open
+        exit_index = entry_index + holding_days
+
+        # Keine unvollständigen Trades
+        if exit_index >= len(d):
+            continue
+
+        # Keine überlappenden Positionen
+        if entry_index <= last_entry:
+            continue
+
+        entry_price = float(
+            d.iloc[entry_index]["open"]
+        )
+
+        exit_price = float(
+            d.iloc[exit_index]["close"]
+        )
+
+        if entry_price <= 0 or exit_price <= 0:
+            continue
+
+        # Kosten auf Kauf und Verkauf
+        net_return = (
+            (exit_price * (1 - SELL_COST))
+            /
+            (entry_price * (1 + BUY_COST))
+        ) - 1
+
+        gross_return = (
+            exit_price / entry_price
+        ) - 1
+
+        trades.append({
+
+            "symbol": symbol,
+
+            "holding_days": holding_days,
+
+            "signal_date": str(
+                d.iloc[i]["date"].date()
+            ),
+
+            "entry_date": str(
+                d.iloc[entry_index]["date"].date()
+            ),
+
+            "exit_date": str(
+                d.iloc[exit_index]["date"].date()
+            ),
+
+            "entry_price": entry_price,
+
+            "exit_price": exit_price,
+
+            "gross_return": gross_return,
+
+            "net_return": net_return,
+
+            "net_return_pct": net_return * 100
+
+        })
+
+        last_entry = exit_index
+
+    return trades
+
+
+# ==========================================
+# 7. BACKTEST-ZUSAMMENFASSUNG
+# ==========================================
+
+def summarize_backtest(trades):
+
+    results = []
+
+    if not trades:
+        return pd.DataFrame()
+
+    df = pd.DataFrame(trades)
+
+    for period in HOLDING_PERIODS:
+
+        subset = df[
+            df["holding_days"] == period
+        ]
+
+        if subset.empty:
+            continue
+
+        returns = subset["net_return"]
+
+        results.append({
+
+            "holding_days": period,
+
+            "number_of_trades": len(subset),
+
+            "average_return_pct": (
+                returns.mean() * 100
+            ),
+
+            "median_return_pct": (
+                returns.median() * 100
+            ),
+
+            "win_rate_pct": (
+                (returns > 0).mean() * 100
+            ),
+
+            "best_trade_pct": (
+                returns.max() * 100
+            ),
+
+            "worst_trade_pct": (
+                returns.min() * 100
+            ),
+
+            # Verkettete Rendite bei einem
+            # nacheinander eingesetzten Kapital
+            "compounded_return_pct": (
+                ((1 + returns).prod() - 1) * 100
+            )
+
+        })
+
+    return pd.DataFrame(results)
+
+
+# ==========================================
+# 8. HAUPTPROGRAMM
+# ==========================================
+
 def main():
 
     assets = universe()
 
     results = []
+
     errors = []
+
+    all_trades = []
 
     for i, asset in enumerate(assets):
 
@@ -223,34 +530,62 @@ def main():
             results.append({
 
                 "symbol": symbol,
-                "date": str(last["date"].date()),
+
+                "date": str(
+                    last["date"].date()
+                ),
 
                 "close": last["close"],
 
                 "return_30d": last["return_30d"],
+
                 "return_90d": last["return_90d"],
+
                 "return_180d": last["return_180d"],
+
                 "return_365d": last["return_365d"],
 
                 "volatility": last["volatility"],
+
                 "max_drawdown": last["max_drawdown"],
 
                 "sharpe": last["sharpe"],
+
                 "sortino": last["sortino"],
 
                 "rsi14": last["rsi14"],
 
                 "sma50": last["sma50"],
+
                 "sma200": last["sma200"],
 
                 "macd": last["macd"],
+
                 "macd_signal": last["macd_signal"],
+
+                "technical_signal": last["technical_signal"],
 
                 "volume_24h_usd": asset["volume"]
 
             })
 
-            print(i + 1, symbol, "OK")
+            # Backtests für alle drei Haltedauern
+
+            for period in HOLDING_PERIODS:
+
+                trades = run_backtest(
+                    d,
+                    symbol,
+                    period
+                )
+
+                all_trades.extend(trades)
+
+            print(
+                i + 1,
+                symbol,
+                "OK"
+            )
 
         except Exception as e:
 
@@ -259,87 +594,32 @@ def main():
                 "error": str(e)
             })
 
-            print(symbol, "FEHLER:", e)
+            print(
+                symbol,
+                "FEHLER:",
+                e
+            )
 
         time.sleep(0.3)
+
+    # ======================================
+    # RANKINGS SPEICHERN
+    # ======================================
 
     df = pd.DataFrame(results)
 
     if df.empty:
-        raise RuntimeError("Keine Analyseergebnisse vorhanden.")
 
-    # ----------------------------------
-    # RANKING A: MOMENTUM
-    # ----------------------------------
+        raise RuntimeError(
+            "Keine Analyseergebnisse vorhanden."
+        )
 
-    df["momentum_score"] = (
-
-        0.30 * percentile(df["return_90d"])
-
-        + 0.30 * percentile(df["return_180d"])
-
-        + 0.15 * percentile(df["volatility"], False)
-
-        + 0.15 * percentile(df["max_drawdown"])
-
-        + 0.10 * percentile(df["return_365d"])
-
-    )
-
-    # ----------------------------------
-    # RANKING B: RISIKO-RENDITE
-    # ----------------------------------
-
-    df["risk_return_score"] = (
-
-        0.20 * percentile(df["return_90d"])
-
-        + 0.30 * percentile(df["return_180d"])
-
-        + 0.15 * percentile(df["sharpe"])
-
-        + 0.15 * percentile(df["sortino"])
-
-        + 0.10 * percentile(df["max_drawdown"])
-
-        + 0.10 * percentile(df["volatility"], False)
-
-    )
-
-    # ----------------------------------
-    # TECHNISCHE SIGNALE
-    # ----------------------------------
-
-    df["technical_signal"] = (
-
-        (df["close"] > df["sma50"])
-
-        & (df["close"] > df["sma200"])
-
-        & (df["macd"] > df["macd_signal"])
-
-        & (df["rsi14"].between(40, 70))
-
-    )
-
-    df["momentum_rank"] = (
-        df["momentum_score"]
-        .rank(ascending=False, method="min")
-    )
-
-    df["risk_return_rank"] = (
-        df["risk_return_score"]
-        .rank(ascending=False, method="min")
-    )
+    df = create_rankings(df)
 
     df = df.sort_values(
         "risk_return_score",
         ascending=False
     )
-
-    # ----------------------------------
-    # CSV-DATEIEN
-    # ----------------------------------
 
     df.to_csv(
         "crypto_kennzahlen.csv",
@@ -367,9 +647,53 @@ def main():
         index=False
     )
 
-    # ----------------------------------
+    # ======================================
+    # BACKTEST-DATEIEN
+    # ======================================
+
+    trades_df = pd.DataFrame(all_trades)
+
+    if not trades_df.empty:
+
+        for period in HOLDING_PERIODS:
+
+            subset = trades_df[
+                trades_df["holding_days"] == period
+            ]
+
+            subset.to_csv(
+                f"backtest_{period}tage.csv",
+                index=False
+            )
+
+        summary = summarize_backtest(
+            all_trades
+        )
+
+        summary.to_csv(
+            "backtest_gesamtergebnis.csv",
+            index=False
+        )
+
+    else:
+
+        summary = pd.DataFrame()
+
+        for period in HOLDING_PERIODS:
+
+            pd.DataFrame().to_csv(
+                f"backtest_{period}tage.csv",
+                index=False
+            )
+
+        summary.to_csv(
+            "backtest_gesamtergebnis.csv",
+            index=False
+        )
+
+    # ======================================
     # MANAGEMENTBERICHT
-    # ----------------------------------
+    # ======================================
 
     with open(
         "crypto_report.md",
@@ -377,11 +701,14 @@ def main():
         encoding="utf-8"
     ) as f:
 
-        f.write("# Täglicher Krypto-Managementbericht\n\n")
+        f.write(
+            "# Täglicher Krypto-Managementbericht\n\n"
+        )
 
         f.write(
-            f"Analysedatum: "
-            f"{datetime.now(timezone.utc).date()}\n\n"
+            "Analysedatum: "
+            + str(datetime.now(timezone.utc).date())
+            + "\n\n"
         )
 
         f.write(
@@ -392,7 +719,9 @@ def main():
             f"Nicht analysierte Märkte: {len(errors)}\n\n"
         )
 
-        f.write("## 1. Top 20 Momentum-Ranking\n\n")
+        f.write(
+            "## 1. Momentum-Ranking\n\n"
+        )
 
         momentum = df.sort_values(
             "momentum_score",
@@ -400,10 +729,14 @@ def main():
         )
 
         f.write(
-            momentum.head(20).to_markdown(index=False)
+            momentum.head(20).to_markdown(
+                index=False
+            )
         )
 
-        f.write("\n\n## 2. Top 20 Risiko-Rendite-Ranking\n\n")
+        f.write(
+            "\n\n## 2. Risiko-Rendite-Ranking\n\n"
+        )
 
         risk = df.sort_values(
             "risk_return_score",
@@ -411,37 +744,81 @@ def main():
         )
 
         f.write(
-            risk.head(20).to_markdown(index=False)
+            risk.head(20).to_markdown(
+                index=False
+            )
         )
 
-        f.write("\n\n## 3. Technische Signale\n\n")
+        f.write(
+            "\n\n## 3. Technische Signale\n\n"
+        )
 
-        signals = df[df["technical_signal"]]
+        signals = df[
+            df["technical_signal"]
+        ]
 
         if signals.empty:
 
-            f.write("Keine technischen Signale vorhanden.\n")
+            f.write(
+                "Keine technischen Signale vorhanden.\n"
+            )
 
         else:
 
             f.write(
-                signals.to_markdown(index=False)
+                signals.to_markdown(
+                    index=False
+                )
             )
 
-        f.write("\n\n## 4. Methodische Hinweise\n\n")
-
         f.write(
-            "- Scores sind relative Perzentil-Rankings.\n"
-            "- Sharpe und Sortino verwenden einen risikofreien "
-            "Zins von 0.\n"
-            "- Volatilität und Risikokennzahlen basieren "
-            "auf historischen Tagesrenditen.\n"
-            "- Historische Ergebnisse sind keine Prognosen.\n"
+            "\n\n## 4. Backtest-Ergebnisse\n\n"
         )
 
-    print("Analyse abgeschlossen.")
-    print("Analysierte Märkte:", len(df))
-    print("Fehler:", len(errors))
+        if summary.empty:
+
+            f.write(
+                "Keine abgeschlossenen Backtest-Trades vorhanden.\n"
+            )
+
+        else:
+
+            f.write(
+                summary.to_markdown(
+                    index=False
+                )
+            )
+
+        f.write(
+            "\n\n## 5. Methodische Hinweise\n\n"
+        )
+
+        f.write(
+            "- Einstieg am Open des Folgetages.\n"
+            "- Ausstieg nach 7, 14 oder 30 Tagen.\n"
+            "- Kaufkosten: 0,2 Prozent.\n"
+            "- Verkaufskosten: 0,2 Prozent.\n"
+            "- Keine überlappenden Positionen je Coin und Haltedauer.\n"
+            "- Historische Ergebnisse sind keine Prognosen.\n"
+            "- Backtests sind nicht Out-of-Sample-validiert.\n"
+        )
+
+    print("\nANALYSE ABGESCHLOSSEN")
+
+    print(
+        "Analysierte Märkte:",
+        len(df)
+    )
+
+    print(
+        "Datenfehler:",
+        len(errors)
+    )
+
+    print(
+        "Backtest-Trades:",
+        len(all_trades)
+    )
 
 
 if __name__ == "__main__":
