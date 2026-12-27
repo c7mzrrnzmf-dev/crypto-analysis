@@ -1,13 +1,17 @@
 # KI-Marktüberwachung
 
-Erstellt: 2026-12-27 07:53 UTC
+Erstellt: 2026-12-27 08:07 UTC
 
 ## Gesamtrisiko: GELB
 
-Erhöhte Risiken durch negative Momentum, hohe Volatilität und schlechte Backtest-Ergebnisse.
+Hohe Volatilität, negative Sharpe- und Sortino-Raten, negative Backtest-Ergebnisse und mehrere technische Signale ohne klare positive Entwicklung.
 
-Die Momentum‑Top‑10 zeigen überwiegend negative Renditen, mit Ausnahme von VVVUSD, PEPEUSD und ALGOUSD, die jedoch hohe Volatilität und Drawdowns aufweisen. Die Risiko‑Rendite‑Top‑10 enthalten stark volatile Positionen wie INITUSD und VVVUSD. Technische Signale sind bei mehreren Symbolen vorhanden, jedoch mit schwachen Sharpe‑Raten. Backtests aller Zeithorizonte weisen negative kumulative Renditen und niedrige Gewinnraten auf, was auf ein fragiles System hinweist.
+Der Markt zeigt überwiegend negative Momentumwerte, mit Ausnahme von VVVUSD, PEPEUSD und ALGOUSD, die technische Signale aufweisen. Die Backtests weisen negative Renditen auf, und die Volatilität ist hoch. Technische Signale sind vorhanden, jedoch nicht eindeutig positiv. Insgesamt sind die Marktbedingungen riskant.
 
 # Historische Warnungsbewertung
 
-Noch keine früheren Warnungen auswertbar.
+- **VVVUSD**: Keine eindeutige Entwicklung (0.0 %)
+- **PEPEUSD**: Keine eindeutige Entwicklung (0.0 %)
+- **INITUSD**: Keine eindeutige Entwicklung (0.0 %)
+- **TRXUSD**: Keine eindeutige Entwicklung (0.0 %)
+- **RAYUSD**: Keine eindeutige Entwicklung (0.0 %)

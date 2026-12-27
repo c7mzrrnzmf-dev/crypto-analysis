@@ -5,7 +5,10 @@
     "level": "GELB",
     "reason": "Hohe Volatilität (1.2122) und signifikanter Max Drawdown (-0.7203) trotz positiver Sharpe, was auf potenzielle Verlustgefahr hinweist.",
     "close": 33.106,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-27",
+    "price_change_pct": 0.0,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-27",
@@ -13,7 +16,10 @@
     "level": "GELB",
     "reason": "Negative Sharpe (-0.0726) und hoher Max Drawdown (-0.836) trotz positiver 30‑Tage‑Rendite, was auf unsichere Performance hinweist.",
     "close": 3.85e-06,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-27",
+    "price_change_pct": 0.0,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-27",
@@ -21,7 +27,10 @@
     "level": "GELB",
     "reason": "Extrem hohe Volatilität (2.3949) und Max Drawdown (-0.9537) trotz hoher Sharpe, was auf stark schwankende Positionen hinweist.",
     "close": 0.2138,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-27",
+    "price_change_pct": 0.0,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-27",
@@ -29,13 +38,59 @@
     "level": "GELB",
     "reason": "Negative Sharpe (-1.4256) und moderater Max Drawdown (-0.3209) bei mittlerer Volatilität, was auf riskante Performance hinweist.",
     "close": 0.285724,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-27",
+    "price_change_pct": 0.0,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-27",
     "symbol": "RAYUSD",
     "level": "GELB",
     "reason": "Negative Sharpe (-1.3305) und hoher Max Drawdown (-0.9013), was auf schlechte Performance hinweist.",
+    "close": 1.331,
+    "evaluated": true,
+    "evaluation_date": "2026-12-27",
+    "price_change_pct": 0.0,
+    "evaluation": "Keine eindeutige Entwicklung"
+  },
+  {
+    "date": "2026-12-27",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
+    "close": 33.106,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-27",
+    "symbol": "PEPEUSD",
+    "level": "GELB",
+    "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
+    "close": 3.85e-06,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-27",
+    "symbol": "INITUSD",
+    "level": "GELB",
+    "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
+    "close": 0.2138,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-27",
+    "symbol": "TRXUSD",
+    "level": "GELB",
+    "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
+    "close": 0.285724,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-27",
+    "symbol": "RAYUSD",
+    "level": "GELB",
+    "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 1.331,
     "evaluated": false
   }
