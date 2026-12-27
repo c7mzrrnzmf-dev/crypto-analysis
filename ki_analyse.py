@@ -208,13 +208,16 @@ Struktur:
                 },
                 {
                     "role": "user",
-                    "content": str(data)
+                    "content": json.dumps(
+    data,
+    ensure_ascii=False
+)
                 }
             ],
 
             "temperature": 0.2,
 
-            "max_completion_tokens": 4000
+            "max_completion_tokens": 2000
 
         },
 
