@@ -10,9 +10,11 @@ permissions:
 
 jobs:
   analysis:
+
     runs-on: ubuntu-latest
 
     steps:
+
       - name: Repository laden
         uses: actions/checkout@v5
 
@@ -27,10 +29,15 @@ jobs:
       - name: Kryptoanalyse starten
         run: python main.py
 
+      - name: KI-Marktüberwachung starten
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python ki_analyse.py
+
       - name: Ergebnisse speichern
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add crypto_*.csv crypto_report.md backtest_*.csv
-          git diff --cached --quiet || git commit -m "Daily analysis"
+          git add crypto_*.csv crypto_report.md backtest_*.csv ki_report.md
+          git diff --cached --quiet || git commit -m "Daily crypto and AI analysis"
           git push
