@@ -10,26 +10,22 @@ permissions:
 
 jobs:
   analysis:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Repository laden
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Python installieren
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Bibliotheken installieren
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Kryptoanalyse starten
-        run: |
-          python main.py
+        run: python main.py
 
       - name: Ergebnisse speichern
         run: |
