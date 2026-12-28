@@ -1,28 +1,28 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "momentum": [
+    "RLUSDUSD",
     "ZGBPZUSD",
     "AUDUSD",
     "ZEURZUSD",
-    "TRXUSD",
     "VVVUSD",
+    "TRXUSD",
+    "XAUTUSD",
     "PAXGUSD",
-    "XXMRZUSD",
-    "PEPEUSD",
-    "ALGOUSD",
-    "XLTCZUSD"
+    "DRVUSD",
+    "XXMRZUSD"
   ],
   "risiko_rendite": [
+    "RLUSDUSD",
     "VVVUSD",
-    "PEPEUSD",
+    "DRVUSD",
     "INITUSD",
-    "XXMRZUSD",
-    "ALGOUSD",
-    "STRKUSD",
+    "PEPEUSD",
     "ICNTUSD",
-    "TRXUSD",
-    "TRUSTUSD",
-    "ZGBPZUSD"
+    "XXMRZUSD",
+    "STRKUSD",
+    "ZEUSUSD",
+    "TRUSTUSD"
   ],
   "signale": []
 }

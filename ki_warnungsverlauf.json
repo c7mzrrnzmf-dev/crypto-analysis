@@ -60,7 +60,10 @@
     "level": "GELB",
     "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 33.106,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-28",
+    "price_change_pct": -2.81,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-27",
@@ -68,7 +71,10 @@
     "level": "GELB",
     "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 3.85e-06,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-28",
+    "price_change_pct": -2.44,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-27",
@@ -76,7 +82,10 @@
     "level": "GELB",
     "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 0.2138,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-28",
+    "price_change_pct": -4.86,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-27",
@@ -84,7 +93,10 @@
     "level": "GELB",
     "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 0.285724,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-28",
+    "price_change_pct": 0.24,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-27",
@@ -92,6 +104,49 @@
     "level": "GELB",
     "reason": "Negative Sharpe, hohe Volatilität, negative Backtest-Ergebnisse",
     "close": 1.331,
+    "evaluated": true,
+    "evaluation_date": "2026-12-28",
+    "price_change_pct": -1.13,
+    "evaluation": "Keine eindeutige Entwicklung"
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Preisveränderung -2.81%, negative Rendite, technische Signal vorhanden, aber Risiko erhöht.",
+    "close": 32.175,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "PEPEUSD",
+    "level": "GELB",
+    "reason": "Preisveränderung -2.44%, negative Rendite, hohe Volatilität.",
+    "close": 3.756e-06,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "INITUSD",
+    "level": "GELB",
+    "reason": "Preisveränderung -4.86%, negative Rendite, hohe Volatilität.",
+    "close": 0.2034,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "TRXUSD",
+    "level": "GELB",
+    "reason": "Preisveränderung 0.24%, keine eindeutige Entwicklung, aber historisch negative Renditen.",
+    "close": 0.2864,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-28",
+    "symbol": "RAYUSD",
+    "level": "GELB",
+    "reason": "Preisveränderung -1.13%, negative Rendite, hohe Volatilität.",
+    "close": 1.316,
     "evaluated": false
   }
 ]
