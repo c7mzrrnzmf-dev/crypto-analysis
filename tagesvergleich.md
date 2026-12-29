@@ -1,30 +1,24 @@
 # Täglicher Marktvergleich
 
-**Aktueller Stand:** 2026-12-28
+**Aktueller Stand:** 2026-12-29
 
-**Vergleichsstand:** 2026-12-27
+**Vergleichsstand:** 2026-12-28
 
 ## Momentum Top 10
 ### Neu
-- DRVUSD
-- RLUSDUSD
-- XAUTUSD
+- Keine Veränderungen
 
 ### Nicht mehr vertreten
-- ALGOUSD
-- PEPEUSD
-- XLTCZUSD
+- Keine Veränderungen
 
 ## Risiko-Rendite Top 10
 ### Neu
-- DRVUSD
-- RLUSDUSD
-- ZEUSUSD
+- FXSUSD
+- TRXUSD
 
 ### Nicht mehr vertreten
-- ALGOUSD
-- TRXUSD
-- ZGBPZUSD
+- STRKUSD
+- ZEUSUSD
 
 ## Technische Signale
 ### Neue Signale
@@ -51,12 +45,12 @@
 - RLUSDUSD
 - VVVUSD
 - DRVUSD
-- INITUSD
-- PEPEUSD
 - ICNTUSD
+- INITUSD
+- FXSUSD
+- TRXUSD
+- PEPEUSD
 - XXMRZUSD
-- STRKUSD
-- ZEUSUSD
 - TRUSTUSD
 
 ### Aktive technische Signale

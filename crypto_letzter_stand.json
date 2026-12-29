@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "momentum": [
     "RLUSDUSD",
     "ZGBPZUSD",
@@ -16,12 +16,12 @@
     "RLUSDUSD",
     "VVVUSD",
     "DRVUSD",
-    "INITUSD",
-    "PEPEUSD",
     "ICNTUSD",
+    "INITUSD",
+    "FXSUSD",
+    "TRXUSD",
+    "PEPEUSD",
     "XXMRZUSD",
-    "STRKUSD",
-    "ZEUSUSD",
     "TRUSTUSD"
   ],
   "signale": []

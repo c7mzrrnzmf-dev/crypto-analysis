@@ -115,7 +115,10 @@
     "level": "GELB",
     "reason": "Preisveränderung -2.81%, negative Rendite, technische Signal vorhanden, aber Risiko erhöht.",
     "close": 32.175,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-29",
+    "price_change_pct": 14.26,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-28",
@@ -123,7 +126,10 @@
     "level": "GELB",
     "reason": "Preisveränderung -2.44%, negative Rendite, hohe Volatilität.",
     "close": 3.756e-06,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-29",
+    "price_change_pct": -0.19,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-28",
@@ -131,7 +137,10 @@
     "level": "GELB",
     "reason": "Preisveränderung -4.86%, negative Rendite, hohe Volatilität.",
     "close": 0.2034,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-29",
+    "price_change_pct": -8.01,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-28",
@@ -139,7 +148,10 @@
     "level": "GELB",
     "reason": "Preisveränderung 0.24%, keine eindeutige Entwicklung, aber historisch negative Renditen.",
     "close": 0.2864,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-29",
+    "price_change_pct": -0.73,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-28",
@@ -147,6 +159,49 @@
     "level": "GELB",
     "reason": "Preisveränderung -1.13%, negative Rendite, hohe Volatilität.",
     "close": 1.316,
+    "evaluated": true,
+    "evaluation_date": "2026-12-29",
+    "price_change_pct": -1.06,
+    "evaluation": "Keine eindeutige Entwicklung"
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Warnung nicht bestätigt",
+    "close": 36.762,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "PEPEUSD",
+    "level": "GELB",
+    "reason": "Keine eindeutige Entwicklung",
+    "close": 3.749e-06,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "INITUSD",
+    "level": "GELB",
+    "reason": "Warnung bestätigt",
+    "close": 0.1871,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "TRXUSD",
+    "level": "GELB",
+    "reason": "Keine eindeutige Entwicklung",
+    "close": 0.284305,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-29",
+    "symbol": "RAYUSD",
+    "level": "GELB",
+    "reason": "Keine eindeutige Entwicklung",
+    "close": 1.302,
     "evaluated": false
   }
 ]
