@@ -170,7 +170,10 @@
     "level": "GELB",
     "reason": "Warnung nicht bestätigt",
     "close": 36.762,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-30",
+    "price_change_pct": -3.01,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-29",
@@ -178,7 +181,10 @@
     "level": "GELB",
     "reason": "Keine eindeutige Entwicklung",
     "close": 3.749e-06,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-30",
+    "price_change_pct": 0.43,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-29",
@@ -194,7 +200,10 @@
     "level": "GELB",
     "reason": "Keine eindeutige Entwicklung",
     "close": 0.284305,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-30",
+    "price_change_pct": 0.62,
+    "evaluation": "Keine eindeutige Entwicklung"
   },
   {
     "date": "2026-12-29",
@@ -202,6 +211,33 @@
     "level": "GELB",
     "reason": "Keine eindeutige Entwicklung",
     "close": 1.302,
+    "evaluated": true,
+    "evaluation_date": "2026-12-30",
+    "price_change_pct": -3.69,
+    "evaluation": "Warnung bestätigt"
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Hohe Volatilität (1.24) und signifikanter Max‑Drawdown (-0.6745).",
+    "close": 35.656,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "PEPEUSD",
+    "level": "GELB",
+    "reason": "Negative Renditen, hohe Volatilität (0.9343) und Max‑Drawdown (-0.836).",
+    "close": 3.765e-06,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-30",
+    "symbol": "TRXUSD",
+    "level": "GELB",
+    "reason": "Negative Renditen, moderate Volatilität (0.3862) und Max‑Drawdown (-0.3209).",
+    "close": 0.286077,
     "evaluated": false
   }
 ]
