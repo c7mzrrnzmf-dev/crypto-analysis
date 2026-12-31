@@ -222,7 +222,10 @@
     "level": "GELB",
     "reason": "Hohe Volatilität (1.24) und signifikanter Max‑Drawdown (-0.6745).",
     "close": 35.656,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-31",
+    "price_change_pct": 2.18,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-30",
@@ -230,7 +233,10 @@
     "level": "GELB",
     "reason": "Negative Renditen, hohe Volatilität (0.9343) und Max‑Drawdown (-0.836).",
     "close": 3.765e-06,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2026-12-31",
+    "price_change_pct": 5.68,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-30",
@@ -238,6 +244,49 @@
     "level": "GELB",
     "reason": "Negative Renditen, moderate Volatilität (0.3862) und Max‑Drawdown (-0.3209).",
     "close": 0.286077,
+    "evaluated": true,
+    "evaluation_date": "2026-12-31",
+    "price_change_pct": 0.15,
+    "evaluation": "Keine eindeutige Entwicklung"
+  },
+  {
+    "date": "2026-12-31",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Hohe Volatilität (1.2351) und signifikanter Max Drawdown (-0.6745) trotz positivem Momentum; technisches Signal erhöht potenzielles Risiko.",
+    "close": 36.435,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-31",
+    "symbol": "STRKUSD",
+    "level": "GELB",
+    "reason": "Hohe Volatilität (2.8831) und negativer Jahresrücklauf (-0.0687) trotz starkem kurzfristigem Momentum; potenzielles Risiko.",
+    "close": 0.07359,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-31",
+    "symbol": "XZECZUSD",
+    "level": "GELB",
+    "reason": "Negativer Sharpe (-0.3327) und negative 30‑ und 90‑Tage‑Renditen; Risiko bei hohem Volatilitätsniveau.",
+    "close": 973.29,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-31",
+    "symbol": "PUMPUSD",
+    "level": "GELB",
+    "reason": "Negativer Sharpe (-1.273) und hoher Max Drawdown (-0.861); Risiko trotz positiver 30‑Tage‑Rendite.",
+    "close": 0.003485,
+    "evaluated": false
+  },
+  {
+    "date": "2026-12-31",
+    "symbol": "RAYUSD",
+    "level": "GELB",
+    "reason": "Negativer Sharpe (-0.9491) und hoher Max Drawdown (-0.9013); Risiko trotz positiver 180‑Tage‑Rendite.",
+    "close": 1.284,
     "evaluated": false
   }
 ]

@@ -1,28 +1,28 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "momentum": [
     "JSTUSD",
     "RLUSDUSD",
     "ZGBPZUSD",
     "AUDUSD",
     "ZEURZUSD",
-    "TRXUSD",
     "VVVUSD",
+    "TRXUSD",
     "XAUTUSD",
     "PAXGUSD",
     "DRVUSD"
   ],
   "risiko_rendite": [
     "JSTUSD",
-    "RLUSDUSD",
     "VVVUSD",
+    "RLUSDUSD",
     "ICNTUSD",
     "DRVUSD",
-    "PEPEUSD",
     "ALGOUSD",
+    "STRKUSD",
+    "XZECZUSD",
     "TRXUSD",
-    "XXMRZUSD",
-    "STRKUSD"
+    "PEPEUSD"
   ],
   "signale": []
 }

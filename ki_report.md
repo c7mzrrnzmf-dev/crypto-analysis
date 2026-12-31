@@ -1,16 +1,15 @@
 # KI-Marktüberwachung
 
-Erstellt: 2026-12-30 07:25 UTC
+Erstellt: 2026-12-31 07:29 UTC
 
 ## Gesamtrisiko: GELB
 
-Mittlere bis hohe Risiken durch negative Renditen, hohe Volatilität und negative Backtest-Ergebnisse.
+Markt zeigt gemischte Momentum‑ und Risiko‑Rendite‑Profile, mehrere Assets mit hoher Volatilität und negativen Sharpe‑Raten. Backtest‑Ergebnisse weisen auf Verlustorientierung hin. Keine drastischen Veränderungen im Tagesvergleich, jedoch erhöhte Risiken bei ausgewählten Symbolen.
 
-Der Markt zeigt gemischte Momentum‑Signale: JSTUSD dominiert, während viele Währungen negative 30‑ und 90‑Tage‑Renditen aufweisen. Die Volatilität ist hoch, insbesondere bei VVVUSD und PEPEUSD, und die Backtests weisen negative kumulierte Renditen auf. Technische Signale sind begrenzt, jedoch gibt es mehrere Warnungen, die auf potenzielle Kursverluste hinweisen.
+Momentum Top 10 bleibt stabil, VVVUSD mit technischem Signal bleibt führend, jedoch hohe Volatilität. Risiko‑Rendite Top 10 enthält mehrere negative Sharpe. Backtest zeigt negative Performance. Keine signifikanten Änderungen im Tagesvergleich.
 
 # Historische Warnungsbewertung
 
-- **VVVUSD**: Warnung bestätigt (-3.01 %)
-- **PEPEUSD**: Keine eindeutige Entwicklung (0.43 %)
-- **TRXUSD**: Keine eindeutige Entwicklung (0.62 %)
-- **RAYUSD**: Warnung bestätigt (-3.69 %)
+- **VVVUSD**: Warnung nicht bestätigt (2.18 %)
+- **PEPEUSD**: Warnung nicht bestätigt (5.68 %)
+- **TRXUSD**: Keine eindeutige Entwicklung (0.15 %)
