@@ -1,22 +1,22 @@
 # Täglicher Marktvergleich
 
-**Aktueller Stand:** 2026-12-31
+**Aktueller Stand:** 2027-01-01
 
-**Vergleichsstand:** 2026-12-30
+**Vergleichsstand:** 2026-12-31
 
 ## Momentum Top 10
-### Neu
-- Keine Veränderungen
-
-### Nicht mehr vertreten
-- Keine Veränderungen
-
-## Risiko-Rendite Top 10
 ### Neu
 - XZECZUSD
 
 ### Nicht mehr vertreten
+- JSTUSD
+
+## Risiko-Rendite Top 10
+### Neu
 - XXMRZUSD
+
+### Nicht mehr vertreten
+- JSTUSD
 
 ## Technische Signale
 ### Neue Signale
@@ -28,28 +28,28 @@
 ## Aktuelle Top-10-Rankings
 
 ### Momentum
-- JSTUSD
 - RLUSDUSD
 - ZGBPZUSD
 - AUDUSD
 - ZEURZUSD
-- VVVUSD
 - TRXUSD
 - XAUTUSD
+- VVVUSD
 - PAXGUSD
 - DRVUSD
+- XZECZUSD
 
 ### Risiko-Rendite
-- JSTUSD
-- VVVUSD
 - RLUSDUSD
-- ICNTUSD
+- VVVUSD
 - DRVUSD
-- ALGOUSD
-- STRKUSD
-- XZECZUSD
 - TRXUSD
+- ALGOUSD
+- XZECZUSD
+- ICNTUSD
+- XXMRZUSD
 - PEPEUSD
+- STRKUSD
 
 ### Aktive technische Signale
 - Keine Veränderungen

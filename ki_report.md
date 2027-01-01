@@ -1,15 +1,17 @@
 # KI-Marktüberwachung
 
-Erstellt: 2026-12-31 07:29 UTC
+Erstellt: 2027-01-01 07:29 UTC
 
 ## Gesamtrisiko: GELB
 
-Markt zeigt gemischte Momentum‑ und Risiko‑Rendite‑Profile, mehrere Assets mit hoher Volatilität und negativen Sharpe‑Raten. Backtest‑Ergebnisse weisen auf Verlustorientierung hin. Keine drastischen Veränderungen im Tagesvergleich, jedoch erhöhte Risiken bei ausgewählten Symbolen.
+Der Markt weist gemischte Momentum‑Signale auf, jedoch dominieren negative Sharpe‑Raten, hohe Volatilität und erhebliche Drawdowns. Technische Signale sind vorhanden, jedoch mit begrenzter Effektivität.
 
-Momentum Top 10 bleibt stabil, VVVUSD mit technischem Signal bleibt führend, jedoch hohe Volatilität. Risiko‑Rendite Top 10 enthält mehrere negative Sharpe. Backtest zeigt negative Performance. Keine signifikanten Änderungen im Tagesvergleich.
+Die Top‑10‑Momentum‑Paarungen zeigen überwiegend negative Renditen, mit Ausnahme von VVVUSD, das zwar ein positives Signal trägt, jedoch mit starkem Risiko verbunden ist. Die Risiko‑Rendite‑Liste enthält mehrere Assets mit negativen Sharpe‑Raten und hohen Drawdowns. Backtests aller Holding‑Dauern weisen negative durchschnittliche Renditen und ein kumuliertes Verlustprofil auf. Insgesamt ist die Marktstimmung riskant, jedoch nicht extrem, was zu einer gelben Risikostufe führt.
 
 # Historische Warnungsbewertung
 
-- **VVVUSD**: Warnung nicht bestätigt (2.18 %)
-- **PEPEUSD**: Warnung nicht bestätigt (5.68 %)
-- **TRXUSD**: Keine eindeutige Entwicklung (0.15 %)
+- **VVVUSD**: Warnung bestätigt (-4.67 %)
+- **STRKUSD**: Warnung nicht bestätigt (4.93 %)
+- **XZECZUSD**: Warnung nicht bestätigt (3.83 %)
+- **PUMPUSD**: Warnung nicht bestätigt (5.45 %)
+- **RAYUSD**: Warnung bestätigt (-2.49 %)

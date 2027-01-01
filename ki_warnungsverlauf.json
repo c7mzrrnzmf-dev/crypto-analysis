@@ -255,7 +255,10 @@
     "level": "GELB",
     "reason": "Hohe Volatilität (1.2351) und signifikanter Max Drawdown (-0.6745) trotz positivem Momentum; technisches Signal erhöht potenzielles Risiko.",
     "close": 36.435,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-01",
+    "price_change_pct": -4.67,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2026-12-31",
@@ -263,7 +266,10 @@
     "level": "GELB",
     "reason": "Hohe Volatilität (2.8831) und negativer Jahresrücklauf (-0.0687) trotz starkem kurzfristigem Momentum; potenzielles Risiko.",
     "close": 0.07359,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-01",
+    "price_change_pct": 4.93,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-31",
@@ -271,7 +277,10 @@
     "level": "GELB",
     "reason": "Negativer Sharpe (-0.3327) und negative 30‑ und 90‑Tage‑Renditen; Risiko bei hohem Volatilitätsniveau.",
     "close": 973.29,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-01",
+    "price_change_pct": 3.83,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-31",
@@ -279,7 +288,10 @@
     "level": "GELB",
     "reason": "Negativer Sharpe (-1.273) und hoher Max Drawdown (-0.861); Risiko trotz positiver 30‑Tage‑Rendite.",
     "close": 0.003485,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-01",
+    "price_change_pct": 5.45,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2026-12-31",
@@ -287,6 +299,33 @@
     "level": "GELB",
     "reason": "Negativer Sharpe (-0.9491) und hoher Max Drawdown (-0.9013); Risiko trotz positiver 180‑Tage‑Rendite.",
     "close": 1.284,
+    "evaluated": true,
+    "evaluation_date": "2027-01-01",
+    "price_change_pct": -2.49,
+    "evaluation": "Warnung bestätigt"
+  },
+  {
+    "date": "2027-01-01",
+    "symbol": "VVVUSD",
+    "level": "GELB",
+    "reason": "Hohe Volatilität (1.23), signifikanter Max‑Drawdown (-0.67) und negative Sharpe‑Rate (1.33) trotz techn. Signal – erhöhtes Risiko.",
+    "close": 34.735,
+    "evaluated": false
+  },
+  {
+    "date": "2027-01-01",
+    "symbol": "STRKUSD",
+    "level": "GELB",
+    "reason": "Sehr hohe Volatilität (2.88), hoher Max‑Drawdown (-0.91) und negative Sharpe‑Rate (1.95) trotz techn. Signal – potenziell riskant.",
+    "close": 0.07722,
+    "evaluated": false
+  },
+  {
+    "date": "2027-01-01",
+    "symbol": "XZECZUSD",
+    "level": "GELB",
+    "reason": "Technisches Signal vorhanden, jedoch negative Sharpe‑Rate (-0.14), hohe Volatilität (1.33) und signifikanter Max‑Drawdown (-0.72).",
+    "close": 1010.59,
     "evaluated": false
   }
 ]
