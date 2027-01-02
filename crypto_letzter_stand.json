@@ -1,28 +1,28 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "momentum": [
     "RLUSDUSD",
     "ZGBPZUSD",
     "AUDUSD",
     "ZEURZUSD",
     "TRXUSD",
-    "XAUTUSD",
     "VVVUSD",
+    "XAUTUSD",
     "PAXGUSD",
     "DRVUSD",
-    "XZECZUSD"
+    "XXMRZUSD"
   ],
   "risiko_rendite": [
     "RLUSDUSD",
     "VVVUSD",
     "DRVUSD",
     "TRXUSD",
-    "ALGOUSD",
     "XZECZUSD",
     "ICNTUSD",
     "XXMRZUSD",
-    "PEPEUSD",
-    "STRKUSD"
+    "STRKUSD",
+    "ALGOUSD",
+    "PEPEUSD"
   ],
   "signale": []
 }

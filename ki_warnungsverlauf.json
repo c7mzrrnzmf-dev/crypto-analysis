@@ -310,7 +310,10 @@
     "level": "GELB",
     "reason": "Hohe Volatilität (1.23), signifikanter Max‑Drawdown (-0.67) und negative Sharpe‑Rate (1.33) trotz techn. Signal – erhöhtes Risiko.",
     "close": 34.735,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-02",
+    "price_change_pct": 5.01,
+    "evaluation": "Warnung nicht bestätigt"
   },
   {
     "date": "2027-01-01",
@@ -318,7 +321,10 @@
     "level": "GELB",
     "reason": "Sehr hohe Volatilität (2.88), hoher Max‑Drawdown (-0.91) und negative Sharpe‑Rate (1.95) trotz techn. Signal – potenziell riskant.",
     "close": 0.07722,
-    "evaluated": false
+    "evaluated": true,
+    "evaluation_date": "2027-01-02",
+    "price_change_pct": -5.39,
+    "evaluation": "Warnung bestätigt"
   },
   {
     "date": "2027-01-01",
@@ -326,6 +332,17 @@
     "level": "GELB",
     "reason": "Technisches Signal vorhanden, jedoch negative Sharpe‑Rate (-0.14), hohe Volatilität (1.33) und signifikanter Max‑Drawdown (-0.72).",
     "close": 1010.59,
+    "evaluated": true,
+    "evaluation_date": "2027-01-02",
+    "price_change_pct": -1.71,
+    "evaluation": "Keine eindeutige Entwicklung"
+  },
+  {
+    "date": "2027-01-02",
+    "symbol": "STRKUSD",
+    "level": "GELB",
+    "reason": "Warnung bestätigt, Preisabfall von -5.39%",
+    "close": 0.07306,
     "evaluated": false
   }
 ]
